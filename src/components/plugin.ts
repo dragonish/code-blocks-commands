@@ -268,8 +268,11 @@ export class CodeBlocksPlugin extends Plugin {
       : sourceLanguages;
 
     const now = Date.now();
-    this.languages = this.settings.customLanguages
+    const customLanguages: LanguageCode[] = this.settings.customLanguages
       .filter((item) => item.markup)
+      //? Only flag the copy kept in memory, so `data.json` stays untouched.
+      .map((item) => ({ ...item, isCustom: true }));
+    this.languages = customLanguages
       .concat(builtinLanguages)
       .map((item) => {
         const entry = this.settings.usedCount[item.markup];

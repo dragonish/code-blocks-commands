@@ -159,12 +159,11 @@ export class CodeBlocksEditorSuggest extends EditorSuggest<
   }
 
   renderSuggestion(value: FuzzyMatch<LanguageItem>, el: HTMLElement): void {
-    renderSuggestionItem(
-      el,
-      value.item,
-      value.match,
-      this.plugin.settings.showAliasLabels && value.item.isAlias,
-    );
+    const showBadges = this.plugin.settings.showAliasLabels ?? false;
+    renderSuggestionItem(el, value.item, value.match, {
+      alias: showBadges,
+      custom: showBadges,
+    });
   }
 
   selectSuggestion(value: FuzzyMatch<LanguageItem>): void {

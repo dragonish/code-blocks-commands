@@ -24,12 +24,18 @@
   margin-top: var(--size-4-1);
 }
 
-/* Alias badge on the right (icon with a tooltip). */
-.code-blocks-commands-suggestion-alias {
-  --icon-size: var(--icon-s);
-  --icon-color: var(--text-muted);
+/* Labels on the right (one icon per badge, with a tooltip). */
+.code-blocks-commands-suggestion-badges {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
   flex: 0 0 auto;
   margin-left: var(--size-4-2);
+}
+
+.code-blocks-commands-suggestion-badge {
+  --icon-size: var(--icon-s);
+  --icon-color: var(--text-muted);
 }
 
 .code-blocks-commands-card {

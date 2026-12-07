@@ -26,10 +26,10 @@ export class CodeBlocksPluginSettingsTab extends PluginSettingTab {
 
     containerEl.empty();
 
-    //* showAliasLabel
+    //* showAliasLabel (alias & custom-language badges)
     new Setting(containerEl)
-      .setName(i18n.t("setting.show-alias-labels"))
-      .setDesc(i18n.t("setting.show-alias-labels-desc"))
+      .setName(i18n.t("setting.show-labels"))
+      .setDesc(i18n.t("setting.show-labels-desc"))
       .addToggle((toggle) => {
         toggle
           .setValue(this.plugin.settings.showAliasLabels || false)

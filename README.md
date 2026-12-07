@@ -29,6 +29,7 @@ You can insert code blocks with markup using the command:
   - Language name: Optional, the name of the language.
   - Markup title: Optional, for markup that is not derived from the language name, a related title can be provided for easy retrieval.
   - Show in after-space suggestions: Optional, allows this markup to appear in the markup selection menu triggered after a space to the right of the backticks. Only takes effect when "Allow triggering the markup selection menu at empty spaces" is enabled in the plugin settings.
+- Optionally show an icon label next to aliases and custom languages in the language list. Enabled via "Show language labels" in the plugin settings; disabled by default.
 - Optionally include the parameters of the [Codeblock Customizer](https://github.com/mugiwara85/CodeblockCustomizer) plugin in the markup list. Enable it in the plugin settings if you have that plugin installed.
 - Optionally store usage records in `usage.json` inside the plugin folder instead of `data.json`, so sync tools can exclude usage records on their own. Enable "Store usage records separately" in the plugin settings; it is disabled by default. Disabling moves the records back to `data.json` and deletes the file.
 

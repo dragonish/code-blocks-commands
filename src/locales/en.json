@@ -29,11 +29,12 @@
     "placeholder": "Type the search term"
   },
   "suggest": {
-    "alias": "alias"
+    "alias": "alias",
+    "custom": "custom"
   },
   "setting": {
-    "show-alias-labels": "Show alias labels",
-    "show-alias-labels-desc": "Show alias labels in the language list.",
+    "show-labels": "Show language labels",
+    "show-labels-desc": "Show an icon label for aliases and custom languages in the language list.",
     "show-cbc-parameters": "Show Codeblock Customizer parameters",
     "show-cbc-parameters-desc": "Include Codeblock Customizer parameters in the markup list. Only needed if you have the Codeblock Customizer plugin installed.",
     "allow-after-space-suggest": "Allow triggering the markup selection menu at empty spaces.",

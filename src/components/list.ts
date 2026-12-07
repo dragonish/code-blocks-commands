@@ -32,11 +32,10 @@ export class CodeBlocksListModal extends FuzzySuggestModal<LanguageCode> {
   }
 
   renderSuggestion(match: FuzzyMatch<LanguageCode>, el: HTMLElement): void {
-    renderSuggestionItem(
-      el,
-      match.item,
-      match.match,
-      this.plugin.settings.showAliasLabels && match.item.isAlias,
-    );
+    const showBadges = this.plugin.settings.showAliasLabels ?? false;
+    renderSuggestionItem(el, match.item, match.match, {
+      alias: showBadges,
+      custom: showBadges,
+    });
   }
 }

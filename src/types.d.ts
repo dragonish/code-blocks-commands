@@ -3,6 +3,8 @@ interface LanguageCode {
   lang: string;
   title?: string;
   isAlias?: boolean;
+  /** Added in the settings rather than shipped with the plugin. */
+  isCustom?: boolean;
   afterSpace?: boolean;
 }
 
@@ -24,6 +26,7 @@ interface UsedCount {
 }
 
 interface CodeBlocksPluginSettings {
+  /** Show alias / custom-language badges in the language list. */
   showAliasLabels?: boolean;
   showCodeblockCustomizerParameters?: boolean;
   allowAfterSpaceSuggest?: boolean;

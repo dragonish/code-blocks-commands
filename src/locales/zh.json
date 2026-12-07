@@ -29,11 +29,12 @@
     "placeholder": "输入搜索词"
   },
   "suggest": {
-    "alias": "别名"
+    "alias": "别名",
+    "custom": "自定义"
   },
   "setting": {
-    "show-alias-labels": "显示别名标签",
-    "show-alias-labels-desc": "在语言列表中显示别名标签。",
+    "show-labels": "显示语言标签",
+    "show-labels-desc": "在语言列表中为别名和自定义语言显示图标标签。",
     "show-cbc-parameters": "显示 Codeblock Customizer 参数",
     "show-cbc-parameters-desc": "在标记列表中包含 Codeblock Customizer 参数。仅在安装了 Codeblock Customizer 插件时才需要。",
     "allow-after-space-suggest": "允许在空格处触发标记选择菜单",

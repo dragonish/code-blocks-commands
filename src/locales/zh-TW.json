@@ -29,11 +29,12 @@
     "placeholder": "輸入搜尋詞"
   },
   "suggest": {
-    "alias": "別名"
+    "alias": "別名",
+    "custom": "自訂"
   },
   "setting": {
-    "show-alias-labels": "顯示別名標籤",
-    "show-alias-labels-desc": "在語言列表中顯示別名標籤。",
+    "show-labels": "顯示語言標籤",
+    "show-labels-desc": "在語言列表中為別名和自訂語言顯示圖示標籤。",
     "show-cbc-parameters": "顯示 Codeblock Customizer 參數",
     "show-cbc-parameters-desc": "在標記列表中包含 Codeblock Customizer 參數。僅在安裝了 Codeblock Customizer 外掛時才需要。",
     "allow-after-space-suggest": "允許在空格處觸發標記選擇選單",

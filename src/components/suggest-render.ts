@@ -3,7 +3,7 @@
  *
  * Both the editor popup (`EditorSuggest`) and the language list modal
  * (`FuzzySuggestModal`) display the same candidates, so they share this
- * helper to keep the markup, aliases and match highlights consistent.
+ * helper to keep the markup, badges and match highlights consistent.
  *
  * The fuzzy-search target is the full text of the candidate
  * (`markup title · lang>`), which is still searched by the ranking logic.
@@ -15,6 +15,17 @@ import { i18n } from "../locales";
 import { renderSecondary } from "./tool";
 
 const ALIAS_ICON = "lucide-tag";
+const CUSTOM_ICON = "lucide-user-pen";
+
+/**
+ * Which badges may be rendered. The flags come from the plugin settings, so
+ * each of them only enables the badge for the items that really are aliases or
+ * custom languages.
+ */
+export interface SuggestionBadgeFlags {
+  alias?: boolean;
+  custom?: boolean;
+}
 
 /**
  * Render a suggestion item into `el`.
@@ -22,15 +33,14 @@ const ALIAS_ICON = "lucide-tag";
  * @param el The element of the suggestion item (e.g. `suggestion-item-content`).
  * @param item The candidate language/markup.
  * @param match The fuzzy search result of the *full* candidate text.
- * @param allowAliasLabel Whether the alias indicator may be shown. Note that
- * `this.plugin.settings.showAliasLabels` is optional, so `undefined` is
- * interpreted as "not allowed".
+ * @param badges Whether the alias/custom badges may be shown. The settings are
+ * optional, so `undefined` is interpreted as "not allowed".
  */
 export function renderSuggestionItem(
   el: HTMLElement,
   item: LanguageCode,
   match: SearchResult,
-  allowAliasLabel: boolean | undefined,
+  badges: SuggestionBadgeFlags,
 ): void {
   const contentEl = getRenderContentEl(el);
   contentEl.empty();
@@ -58,13 +68,29 @@ export function renderSuggestionItem(
     renderPart(secondaryEl, secondary, match, item.markup.length + 1);
   }
 
-  if (allowAliasLabel && item.isAlias) {
-    const alias = container.createDiv({
-      cls: "code-blocks-commands-suggestion-alias",
-    });
-    setIcon(alias, ALIAS_ICON);
-    setTooltip(alias, i18n.t("suggest.alias"), { delay: 0 });
+  if (badges.alias && item.isAlias) {
+    appendBadge(container, ALIAS_ICON, i18n.t("suggest.alias"));
   }
+  if (badges.custom && item.isCustom) {
+    appendBadge(container, CUSTOM_ICON, i18n.t("suggest.custom"));
+  }
+}
+
+/**
+ * Append a badge to the right of the suggestion content. The badge list is
+ * only created when the first badge is rendered, so items without badges keep
+ * the same DOM as before.
+ */
+function appendBadge(container: HTMLElement, icon: string, label: string): void {
+  const badgeClass = "code-blocks-commands-suggestion-badges";
+  const badgeList =
+    container.querySelector<HTMLElement>(`.${badgeClass}`) ||
+    container.createDiv({ cls: badgeClass });
+  const badge = badgeList.createDiv({
+    cls: "code-blocks-commands-suggestion-badge",
+  });
+  setIcon(badge, icon);
+  setTooltip(badge, label, { delay: 0 });
 }
 
 /**
